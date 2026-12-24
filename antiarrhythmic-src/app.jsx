@@ -72,9 +72,11 @@ const changelogData = [
     dateTh: "24 ธันวาคม 2569",
     features: [
       "The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.",
+      "Phones: larger text (12 px or more) and larger buttons. Tablets, computers and printed sheets are unchanged.",
     ],
     featuresTh: [
       "เลขเวอร์ชันย้ายไปอยู่ด้านล่างของหน้า เหมือนหน้าแรกของ MED Library แตะเพื่อเปิดประวัติการอัปเดตนี้",
+      "บนโทรศัพท์: ตัวอักษรใหญ่ขึ้น (อย่างน้อย 12 px) และปุ่มใหญ่ขึ้น แท็บเล็ต คอมพิวเตอร์ และใบพิมพ์ ไม่เปลี่ยน",
     ],
     bugs: [],
     bugsTh: [],
