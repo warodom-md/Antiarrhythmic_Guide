@@ -67,6 +67,19 @@ const HistoryIcon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" 
 // --- Changelog (newest first; one entry per day; bump the version on every update) ---
 const changelogData = [
   {
+    version: "v1.2.10",
+    date: "December 25, 2026",
+    dateTh: "25 ธันวาคม 2569",
+    features: [
+      "Search for a drug on the MED Library home page and tap this app: it opens at that drug.",
+    ],
+    featuresTh: [
+      "ค้นหาชื่อยาที่หน้าแรกของ MED Library แล้วแตะแอปนี้ แอปจะเปิดที่ยานั้นทันที",
+    ],
+    bugs: [],
+    bugsTh: [],
+  },
+  {
     version: "v1.2.9",
     date: "December 24, 2026",
     dateTh: "24 ธันวาคม 2569",
@@ -396,6 +409,21 @@ function App() {
     setNlemOnly(false);
     setSearchTerm('');
   };
+
+  // The library opens the app at a drug with #find=<name>: search for it, and open its details when it is the only match or the exact name
+  useEffect(() => {
+    const find = () => {
+      const q = (new URLSearchParams(window.location.hash.slice(1)).get('find') || '').trim().toLowerCase();
+      const hits = q ? DRUGS_DATA.filter((d) => [d.genericName, ...(d.brandNames || []), ...(d.thaiBrands || [])].join(' ').toLowerCase().includes(q)) : [];
+      if (!hits.length) return;
+      resetAllFilters();
+      setSearchTerm(q);
+      setDetailDrug(hits.length === 1 ? hits[0] : hits.find((d) => d.genericName.toLowerCase() === q) || null);
+    };
+    find();
+    window.addEventListener('hashchange', find);
+    return () => window.removeEventListener('hashchange', find);
+  }, []);
 
   // Filtering & Sorting Logic
   const filteredDrugs = useMemo(() => {
