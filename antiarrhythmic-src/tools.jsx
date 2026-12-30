@@ -863,6 +863,9 @@ function GuidelineNavigatorModal({ isOpen, onClose, lang }) {
 }
 
 // --- Tisdale Risk & QTc Calculator Modal ---
+// A box that is empty, 0 or negative counts as not entered: show N/A, never a stand-in value
+const positive = (x) => { const n = parseFloat(x); return n > 0 ? n : NaN; };
+
 function TisdaleRiskModal({ isOpen, onClose, lang }) {
 
   // Tisdale items state
@@ -906,8 +909,8 @@ function TisdaleRiskModal({ isOpen, onClose, lang }) {
   }
 
   // Calculate QTc Formulas
-  const heartRate = parseFloat(hr) || 60;
-  const rawQt = parseFloat(qt) || 400;
+  const heartRate = positive(hr);
+  const rawQt = positive(qt);
   const rrSec = 60 / heartRate;
   const qtcBazett = Math.round(rawQt / Math.sqrt(rrSec));
   const qtcFridericia = Math.round(rawQt / Math.cbrt(rrSec));
@@ -976,19 +979,19 @@ function TisdaleRiskModal({ isOpen, onClose, lang }) {
               <div className="p-3 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-center">
                 <span className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 block">Bazett</span>
                 <span className={`text-base sm:text-lg font-extrabold ${qtcBazett >= 500 ? 'text-rose-600' : qtcBazett >= 460 ? 'text-amber-600' : 'text-emerald-600'}`}>
-                  {qtcBazett} <small className="text-xs font-normal">ms</small>
+                  {qtcBazett >= 0 ? <>{qtcBazett} <small className="text-xs font-normal">ms</small></> : <span className="text-slate-500 dark:text-slate-400">N/A</span>}
                 </span>
               </div>
               <div className="p-3 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-center">
                 <span className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 block">Fridericia (Rec.)</span>
                 <span className={`text-base sm:text-lg font-extrabold ${qtcFridericia >= 500 ? 'text-rose-600' : qtcFridericia >= 460 ? 'text-amber-600' : 'text-emerald-600'}`}>
-                  {qtcFridericia} <small className="text-xs font-normal">ms</small>
+                  {qtcFridericia >= 0 ? <>{qtcFridericia} <small className="text-xs font-normal">ms</small></> : <span className="text-slate-500 dark:text-slate-400">N/A</span>}
                 </span>
               </div>
               <div className="p-3 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 text-center">
                 <span className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 block">Framingham</span>
                 <span className={`text-base sm:text-lg font-extrabold ${qtcFramingham >= 500 ? 'text-rose-600' : qtcFramingham >= 460 ? 'text-amber-600' : 'text-emerald-600'}`}>
-                  {qtcFramingham} <small className="text-xs font-normal">ms</small>
+                  {qtcFramingham >= 0 ? <>{qtcFramingham} <small className="text-xs font-normal">ms</small></> : <span className="text-slate-500 dark:text-slate-400">N/A</span>}
                 </span>
               </div>
             </div>
@@ -1082,9 +1085,9 @@ function InfusionProtocolModal({ isOpen, onClose, lang }) {
   const [weightKg, setWeightKg] = useState('60');
 
   const th = lang === 'th';
-  const w = parseFloat(weightKg) || 60;
-  const r0 = (x) => Math.round(x);
-  const r1 = (x) => Math.round(x * 10) / 10;
+  const w = positive(weightKg);
+  const r0 = (x) => Number.isFinite(x) ? Math.round(x) : 'N/A';
+  const r1 = (x) => Number.isFinite(x) ? Math.round(x * 10) / 10 : 'N/A';
   const protocols = {
     amiodarone: {
       name: "Amiodarone",
@@ -1274,9 +1277,9 @@ function OrganDosingModal({ isOpen, onClose, lang, drugs }) {
   const [gender, setGender] = useState('male');
 
   // Cockcroft-Gault CrCl = [(140 - age) * weight] / [72 * Scr] (* 0.85 if female)
-  const ageVal = parseFloat(age) || 60;
-  const wtVal = parseFloat(weight) || 60;
-  const scrVal = parseFloat(scr) || 1.0;
+  const ageVal = positive(age) < 140 ? positive(age) : NaN; // at 140 and above the formula gives 0 or less
+  const wtVal = positive(weight);
+  const scrVal = positive(scr);
   const rawCrcl = ((140 - ageVal) * wtVal) / (72 * scrVal);
   const calculatedCrcl = Math.round(gender === 'female' ? rawCrcl * 0.85 : rawCrcl);
 
@@ -1321,7 +1324,7 @@ function OrganDosingModal({ isOpen, onClose, lang, drugs }) {
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold text-slate-500">Calculated CrCl:</span>
                 <span className="text-base font-extrabold text-teal-600 dark:text-teal-400">
-                  {calculatedCrcl} <small className="text-xs font-normal">mL/min</small>
+                  {calculatedCrcl >= 0 ? <>{calculatedCrcl} <small className="text-xs font-normal">mL/min</small></> : 'N/A'}
                 </span>
               </div>
             </div>
