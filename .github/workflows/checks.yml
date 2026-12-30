@@ -13,4 +13,4 @@ jobs:
   check:
     uses: warodom-md/warodom-md.github.io/.github/workflows/app-checks.yml@main
     with:
-      tests: node test-antiarrhythmic.js
+      tests: node test-antiarrhythmic.js && node test-doses.js

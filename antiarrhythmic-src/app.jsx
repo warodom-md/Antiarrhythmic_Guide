@@ -67,6 +67,19 @@ const HistoryIcon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" 
 // --- Changelog (newest first; one entry per day; bump the version on every update) ---
 const changelogData = [
   {
+    version: "v1.2.11",
+    date: "December 30, 2026",
+    dateTh: "30 ธันวาคม 2569",
+    features: [],
+    featuresTh: [],
+    bugs: [
+      "Calculators (QTc, IV infusion, CrCl): an empty, 0 or negative box now shows N/A. Before, a hidden stand-in value or a negative dose could appear.",
+    ],
+    bugsTh: [
+      "เครื่องคำนวณ (QTc, ยาหยด IV, CrCl): ช่องที่ว่าง เป็น 0 หรือติดลบ จะแสดง N/A จากเดิมที่อาจใช้ค่าสมมติโดยไม่บอก หรือแสดงขนาดยาติดลบ",
+    ],
+  },
+  {
     version: "v1.2.10",
     date: "December 25, 2026",
     dateTh: "25 ธันวาคม 2569",
