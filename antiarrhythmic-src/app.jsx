@@ -66,7 +66,8 @@ const HistoryIcon = ({ className }) => (<svg xmlns="http://www.w3.org/2000/svg" 
 
 // --- Changelog (newest first; one entry per day; bump the version on every update) ---
 const changelogData = [
-  {
+  {version:"v1.2.12",date:"January 1, 2027",dateTh:"1 มกราคม 2570",features:["The title header now has a soft colour for the app’s topic."],featuresTh:["หัวข้อแอปมีพื้นสีอ่อนตามหมวดของแอปแล้ว"],bugs:[],bugsTh:[]},
+{
     version: "v1.2.11",
     date: "December 30, 2026",
     dateTh: "30 ธันวาคม 2569",
